@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python:*)",
+      "Bash(pip install:*)",
+      "Bash(.ffmpeg.exe -version)",
+      "Bash(ffmpeg.exe:*)",
+      "Bash(echo:*)",
+      "Bash(pyinstaller:*)",
+      "Bash(dir:*)",
+      "Bash(./ConvertidorAudioTexto.exe)",
+      "Bash(./ConvertidorAudioTextoV2.exe)",
+      "Bash(./ConvertidorExcel.exe)",
+      "Bash(git init:*)",
+      "Bash(git add:*)"
+    ],
+    "defaultMode": "acceptEdits"
+  }
+}

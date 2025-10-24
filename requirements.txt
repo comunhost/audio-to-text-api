@@ -1,0 +1,7 @@
+SpeechRecognition
+pydub
+nltk
+pyaudio
+fastapi
+uvicorn[standard]
+python-multipart

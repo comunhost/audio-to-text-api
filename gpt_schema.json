@@ -1,0 +1,260 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Conversor de Audio a Texto",
+    "description": "API para convertir archivos de audio (WhatsApp, MP3, WAV, etc.) a texto transcrito con formateo profesional usando speech recognition",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://audio.comunsoftia.com",
+      "description": "Servidor de producción"
+    },
+    {
+      "url": "http://localhost:8000",
+      "description": "Servidor local de desarrollo"
+    }
+  ],
+  "paths": {
+    "/transcribe": {
+      "post": {
+        "summary": "Transcribir archivo de audio a texto",
+        "description": "Convierte archivos de audio a texto transcrito con formateo profesional. Soporta múltiples formatos de audio incluyendo OGG de WhatsApp.",
+        "operationId": "transcribeAudio",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "audio_file": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "Archivo de audio a transcribir (OGG, MP3, WAV, M4A, etc.)"
+                  },
+                  "language": {
+                    "type": "string",
+                    "default": "es",
+                    "enum": ["es", "en", "fr", "de", "it", "pt"],
+                    "description": "Idioma del audio para mejorar la precisión de la transcripción"
+                  },
+                  "engine": {
+                    "type": "string",
+                    "default": "google",
+                    "enum": ["google", "sphinx"],
+                    "description": "Motor de reconocimiento de voz a utilizar"
+                  },
+                  "format_output": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Aplicar formateo profesional al texto (mayúsculas, puntuación, etc.)"
+                  }
+                },
+                "required": ["audio_file"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Transcripción exitosa",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "transcription": {
+                      "type": "string",
+                      "description": "Texto transcrito del audio",
+                      "example": "Hola, este es un mensaje de voz de WhatsApp que ha sido transcrito correctamente."
+                    },
+                    "metadata": {
+                      "type": "object",
+                      "properties": {
+                        "duration": {
+                          "type": "number",
+                          "description": "Duración del audio en segundos"
+                        },
+                        "file_size": {
+                          "type": "integer",
+                          "description": "Tamaño del archivo en bytes"
+                        },
+                        "language": {
+                          "type": "string",
+                          "description": "Idioma utilizado para la transcripción"
+                        },
+                        "engine": {
+                          "type": "string",
+                          "description": "Motor de reconocimiento utilizado"
+                        },
+                        "character_count": {
+                          "type": "integer",
+                          "description": "Número de caracteres en la transcripción"
+                        },
+                        "processing_time": {
+                          "type": "number",
+                          "description": "Tiempo de procesamiento en segundos"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Error en la solicitud",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Descripción del error"
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "enum": ["INVALID_FILE", "UNSUPPORTED_FORMAT", "FILE_TOO_LARGE"]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno del servidor",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Error interno durante el procesamiento"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/formats": {
+      "get": {
+        "summary": "Obtener formatos de audio soportados",
+        "description": "Lista todos los formatos de audio que pueden ser procesados por el convertidor",
+        "operationId": "getSupportedFormats",
+        "responses": {
+          "200": {
+            "description": "Lista de formatos soportados",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "supported_formats": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "example": ["ogg", "mp3", "wav", "m4a", "aac", "flac"]
+                    },
+                    "whatsapp_optimized": {
+                      "type": "boolean",
+                      "example": true,
+                      "description": "Indica si está optimizado para audios de WhatsApp"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/languages": {
+      "get": {
+        "summary": "Obtener idiomas soportados",
+        "description": "Lista todos los idiomas disponibles para la transcripción",
+        "operationId": "getSupportedLanguages",
+        "responses": {
+          "200": {
+            "description": "Lista de idiomas soportados",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "languages": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "code": {
+                            "type": "string",
+                            "example": "es"
+                          },
+                          "name": {
+                            "type": "string",
+                            "example": "Español"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "TranscriptionResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "transcription": {
+            "type": "string"
+          },
+          "metadata": {
+            "type": "object"
+          }
+        }
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "error": {
+            "type": "string"
+          },
+          "error_code": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
