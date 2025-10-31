@@ -25,7 +25,10 @@
       "WebSearch",
       "Bash(git fetch:*)",
       "Bash(git remote remove:*)",
-      "Bash(git commit:*)"
+      "Bash(git commit:*)",
+      "Bash(ping:*)",
+      "Bash(git config:*)",
+      "Bash(git remote set-url:*)"
     ],
     "defaultMode": "acceptEdits"
   }
