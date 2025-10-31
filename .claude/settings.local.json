@@ -12,7 +12,20 @@
       "Bash(./ConvertidorAudioTextoV2.exe)",
       "Bash(./ConvertidorExcel.exe)",
       "Bash(git init:*)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(git remote add:*)",
+      "Bash(git branch:*)",
+      "Bash(git push:*)",
+      "mcp__github__create_repository",
+      "Bash(curl:*)",
+      "Bash(copy:*)",
+      "Bash(cmd /c copy:*)",
+      "Bash(cmd /c:*)",
+      "Bash(powershell:*)",
+      "WebSearch",
+      "Bash(git fetch:*)",
+      "Bash(git remote remove:*)",
+      "Bash(git commit:*)"
     ],
     "defaultMode": "acceptEdits"
   }

@@ -1,8 +1,8 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Conversor de Audio a Texto",
-    "description": "API para convertir archivos de audio (WhatsApp, MP3, WAV, etc.) a texto transcrito con formateo profesional usando speech recognition",
+    "title": "Audio to Text Converter",
+    "description": "Convert audio files (WhatsApp, MP3, WAV, etc.) to professionally formatted text using advanced speech recognition",
     "version": "1.0.0"
   },
   "servers": [
@@ -18,8 +18,8 @@
   "paths": {
     "/transcribe": {
       "post": {
-        "summary": "Transcribir archivo de audio a texto",
-        "description": "Convierte archivos de audio a texto transcrito con formateo profesional. Soporta múltiples formatos de audio incluyendo OGG de WhatsApp.",
+        "summary": "Convert audio file to text",
+        "description": "Converts audio files to professionally formatted text. Supports multiple audio formats including WhatsApp OGG files.",
         "operationId": "transcribeAudio",
         "requestBody": {
           "required": true,

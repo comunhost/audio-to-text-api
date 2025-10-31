@@ -9,12 +9,18 @@ LABEL description="API REST para convertir audio a texto con GPT integration"
 ENV PYTHONUNBUFFERED=1
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PORT=8000
+ENV DEBIAN_FRONTEND=noninteractive
 
 # Instalar dependencias del sistema
 RUN apt-get update && apt-get install -y \
     ffmpeg \
     wget \
     curl \
+    gcc \
+    g++ \
+    build-essential \
+    portaudio19-dev \
+    python3-dev \
     && rm -rf /var/lib/apt/lists/*
 
 # Crear directorio de trabajo
@@ -25,18 +31,17 @@ COPY requirements.txt .
 
 # Instalar dependencias de Python
 RUN pip install --no-cache-dir --upgrade pip
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir --timeout=300 -r requirements.txt
 
 # Descargar recursos de NLTK
 RUN python -c "import nltk; nltk.download('punkt', quiet=True)"
 
 # Copiar código de la aplicación
-COPY . .
+COPY api_server.py .
+COPY audio_to_text.py .
 
-# Crear usuario no-root para seguridad
-RUN useradd --create-home --shell /bin/bash app \
-    && chown -R app:app /app
-USER app
+# Crear directorio de logs
+RUN mkdir -p /app/logs
 
 # Exponer puerto
 EXPOSE $PORT

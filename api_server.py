@@ -219,8 +219,8 @@ async def transcribe_audio(
             logger.info(f"Procesando archivo: {audio_file.filename} ({file_size} bytes)")
             
             # Configurar convertidor si es necesario
+            global converter
             if converter.engine != engine:
-                global converter
                 converter = AudioToTextConverter(engine=engine)
             
             # Transcribir audio
