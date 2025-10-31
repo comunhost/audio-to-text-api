@@ -73,4 +73,8 @@ ssl/
 # Test files
 test_*.ogg
 test_*.mp3
-test_*.wav
+test_*.wav# Large files and secrets
+ffmpeg.exe
+*.exe
+# API Keys
+*api_key*
